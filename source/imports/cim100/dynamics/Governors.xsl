@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xsl:stylesheet version="2.0"
 	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-	xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	xmlns:cim="http://iec.ch/TC57/CIM100#"
 	xmlns:gkh="https://gkhsoftware.github.io/g#"
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-	exclude-result-prefixes="xs cim gkh rdf">
-
-	<xsl:output method="text" indent="no"/>
+	exclude-result-prefixes="cim gkh rdf">
 
 	<!-- TGOV1 (GovSteam0) -->
 	<xsl:template match="cim:GovSteam0">
@@ -175,7 +172,7 @@
 	<xsl:template match="cim:GovCT1">
 		<xsl:variable name="rselRes" select="cim:GovCT1.rselect/@rdf:resource"/>
 		<xsl:variable name="rselectVal" select="if (ends-with($rselRes, '.none')) then '0' else if (ends-with($rselRes, '.fuelValveStroke')) then '-1' else if (ends-with($rselRes, '.governorOutput')) then '-2' else '1'"/>
-		<xsl:variable name="flagVal" select="if (lower-case(normalize-space(cim:GovCT1.wfspd)) = 'false') then 'false' else 'true'"/>
+		<xsl:variable name="flagVal" select="if (lower-case(normalize-space(cim:GovCT1.wfspd)) = 'false') then '0' else '1'"/>
 		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.GGOV1 governor(Rselect = </xsl:text>
 		<xsl:value-of select="$rselectVal"/>
 		<xsl:text>, Flag = </xsl:text>
@@ -325,10 +322,12 @@
 				<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
 			</xsl:when>
 			<xsl:when test="$model = 'GGOV1DU'">
+				<xsl:variable name="duFlagRaw" select="lower-case(normalize-space(gkh:ppdValue($id, 2, '1')))"/>
+				<xsl:variable name="duFlagVal" select="if ($duFlagRaw = ('false', '0')) then '0' else '1'"/>
 				<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.GGOV1DU governor(Rselect = </xsl:text>
 				<xsl:value-of select="gkh:ppdValue($id, 1, '1')"/>
 				<xsl:text>, Flag = </xsl:text>
-				<xsl:value-of select="gkh:ppdValue($id, 2, 'true')"/>
+				<xsl:value-of select="$duFlagVal"/>
 				<xsl:text>, R = </xsl:text>
 				<xsl:value-of select="gkh:ppdValue($id, 3, '0.04')"/>
 				<xsl:text>, T_pelec = </xsl:text>

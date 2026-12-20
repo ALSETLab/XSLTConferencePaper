@@ -7,10 +7,8 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<xsl:template match="cim:ACLineSegment">
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="baseVoltage" select="gkh:baseVoltage(substring(cim:ConductingEquipment.BaseVoltage/@rdf:resource, 2))"/>
 			<xsl:variable name="baseImpedance" select="gkh:baseImpedance($base, $baseVoltage)"/>
 			<xsl:variable name="rPu" select="xs:double(cim:ACLineSegment.r) div $baseImpedance"/>
@@ -18,7 +16,7 @@
 			<xsl:variable name="gPu" select="if (exists(cim:ACLineSegment.gch)) then (xs:double(cim:ACLineSegment.gch) * $baseImpedance * 0.5) else 0.0"/>
 			<xsl:variable name="bPu" select="if (exists(cim:ACLineSegment.bch)) then (xs:double(cim:ACLineSegment.bch) * $baseImpedance * 0.5) else 0.0"/>
 			<xsl:text>  OpenIPSL.Electrical.Branches.PwLine </xsl:text>
-			<xsl:value-of select="gkh:compliantName(concat('L_', cim:IdentifiedObject.name))"/>
+			<xsl:value-of select="gkh:uniqueName(., gkh:compliantName(concat('L_', cim:IdentifiedObject.name)))"/>
 			<xsl:text>(R = </xsl:text>
 			<xsl:value-of select="gkh:fmt($rPu, 0.0)"/>
 			<xsl:text>, X = </xsl:text>

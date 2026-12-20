@@ -7,17 +7,15 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<xsl:template name="EmitLoad">
 		<xsl:param name="prefix" as="xs:string"/>
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="loadId" select="@rdf:ID"/>
 			<xsl:variable name="cnId" select="gkh:CNfromCE($loadId)"/>
 			<xsl:variable name="tmId" select="gkh:TMfromCE($loadId)"/>
 			<xsl:variable name="svVolt" select="gkh:CNVoltTree($cnId)"/>
 			<xsl:variable name="svLoad" select="gkh:TMLoadTree($tmId)"/>
-			<xsl:variable name="sshLoad" select="($SSH/rdf:RDF/*[substring(@rdf:about, 2) = $loadId])[1]"/>
+			<xsl:variable name="sshLoad" select="if (exists($SSH)) then (key('SSH-Load-Index', $loadId, $SSH))[1] else ()"/>
 			<xsl:variable name="vlId" select="substring(cim:Equipment.EquipmentContainer/@rdf:resource, 2)"/>
 			<xsl:variable name="baseKv" select="gkh:vlBaseVoltage($vlId)"/>
 			<xsl:variable name="pMw" select="if (exists($svLoad/cim:SvPowerFlow.p)) then xs:double($svLoad/cim:SvPowerFlow.p) else if (exists($sshLoad/cim:EnergyConsumer.p)) then xs:double($sshLoad/cim:EnergyConsumer.p) else 0.0"/>
@@ -25,9 +23,9 @@
 			<xsl:variable name="vPu" select="if (exists($svVolt/cim:SvVoltage.v) and $baseKv > 0) then (xs:double($svVolt/cim:SvVoltage.v) div $baseKv) else 1.0"/>
 			<xsl:variable name="angRad" select="if (exists($svVolt/cim:SvVoltage.angle)) then (xs:double($svVolt/cim:SvVoltage.angle) * 3.141592653589793 div 180.0) else 0.0"/>
 			<xsl:variable name="lrcId" select="substring(cim:EnergyConsumer.LoadResponse/@rdf:resource, 2)"/>
-			<xsl:variable name="lrc" select="if (string-length($lrcId) > 0) then key('Lrc-Index', $lrcId) else ()"/>
+			<xsl:variable name="lrc" select="if (string-length($lrcId) > 0) then (key('Lrc-Index', $lrcId))[1] else ()"/>
 			<xsl:text>  OpenIPSL.Electrical.Loads.PSSE.Load </xsl:text>
-			<xsl:value-of select="gkh:compliantName(concat($prefix, '_', cim:IdentifiedObject.name))"/>
+			<xsl:value-of select="gkh:uniqueName(., gkh:compliantName(concat($prefix, '_', cim:IdentifiedObject.name)))"/>
 			<xsl:text>(P_0 = </xsl:text>
 			<xsl:value-of select="gkh:fmt($pMw * 1000000.0, 0.0)"/>
 			<xsl:text>, Q_0 = </xsl:text>

@@ -7,17 +7,15 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<xsl:template match="cim:LinearShuntCompensator">
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="nomU" select="xs:double(cim:ShuntCompensator.nomU)"/>
 			<xsl:variable name="baseImpedance" select="gkh:baseImpedance($base, $nomU)"/>
 			<xsl:variable name="sections" select="gkh:shuntSections(@rdf:ID, if (exists(cim:ShuntCompensator.normalSections)) then xs:double(cim:ShuntCompensator.normalSections) else 1.0)"/>
 			<xsl:variable name="gPu" select="xs:double(cim:LinearShuntCompensator.gPerSection) * $sections * $baseImpedance"/>
 			<xsl:variable name="bPu" select="xs:double(cim:LinearShuntCompensator.bPerSection) * $sections * $baseImpedance"/>
 			<xsl:text>  OpenIPSL.Electrical.Banks.PSSE.Shunt </xsl:text>
-			<xsl:value-of select="gkh:compliantName(concat('SH_', cim:IdentifiedObject.name))"/>
+			<xsl:value-of select="gkh:uniqueName(., gkh:compliantName(concat('SH_', cim:IdentifiedObject.name)))"/>
 			<xsl:text>(G = </xsl:text>
 			<xsl:value-of select="gkh:fmt($gPu, 0.0)"/>
 			<xsl:text>, B = </xsl:text>

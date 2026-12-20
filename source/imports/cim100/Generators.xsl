@@ -7,18 +7,17 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<xsl:include href="dynamics/Machines.xsl"/>
 	<xsl:include href="dynamics/Exciters.xsl"/>
 	<xsl:include href="dynamics/Governors.xsl"/>
 	<xsl:include href="dynamics/Stabilizers.xsl"/>
 
 	<xsl:template match="cim:SynchronousMachine" mode="individual">
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="smId" select="@rdf:ID"/>
 			<xsl:variable name="smRes" select="concat('#', $smId)"/>
-			<xsl:variable name="GName" select="gkh:compliantName(concat('GEN_', cim:IdentifiedObject.name))"/>
+			<xsl:variable name="sName" select="gkh:uniqueName(., gkh:compliantName(concat('gen_', cim:IdentifiedObject.name)))"/>
+			<xsl:variable name="GName" select="concat('GEN_', substring-after($sName, 'gen_'))"/>
 			<xsl:variable name="ratedSMva" select="gkh:defaultNumbers(if (exists(cim:RotatingMachine.ratedS)) then xs:double(cim:RotatingMachine.ratedS) else (), $base)"/>
 			<xsl:variable name="machineBaseVa" select="$ratedSMva * 1000000.0"/>
 
@@ -26,26 +25,23 @@
 			<xsl:value-of select="$GName"/>
 			<xsl:text>&#10;  extends OpenIPSL.Electrical.Essentials.pfComponent;&#10;  OpenIPSL.Interfaces.PwPin p annotation(Placement(transformation(extent = {{100, -10}, {120, 10}})));&#10;</xsl:text>
 
-			<xsl:variable name="dynTc" select="($DY/rdf:RDF/cim:SynchronousMachineTimeConstantReactance[cim:SynchronousMachineDynamics.SynchronousMachine/@rdf:resource = $smRes])[1]"/>
-			<xsl:variable name="dynSimple" select="($DY/rdf:RDF/cim:SynchronousMachineSimplified[cim:SynchronousMachineDynamics.SynchronousMachine/@rdf:resource = $smRes])[1]"/>
-			<xsl:variable name="dynUd" select="($DY/rdf:RDF/cim:SynchronousMachineUserDefined[cim:SynchronousMachineDynamics.SynchronousMachine/@rdf:resource = $smRes])[1]"/>
+			<xsl:variable name="dynTc" select="if (exists($DY)) then (key('DY-MachineTc-Index', $smRes, $DY))[1] else ()"/>
+			<xsl:variable name="dynSimple" select="if (exists($DY)) then (key('DY-MachineSimple-Index', $smRes, $DY))[1] else ()"/>
+			<xsl:variable name="dynUd" select="if (exists($DY)) then (key('DY-MachineUd-Index', $smRes, $DY))[1] else ()"/>
 
 			<xsl:choose>
 				<xsl:when test="exists($dynTc)">
 					<xsl:apply-templates select="$dynTc">
-						<xsl:with-param name="MainName" select="$GName"/>
 						<xsl:with-param name="MachineBaseVa" select="$machineBaseVa"/>
 					</xsl:apply-templates>
 				</xsl:when>
 				<xsl:when test="exists($dynSimple)">
 					<xsl:apply-templates select="$dynSimple">
-						<xsl:with-param name="MainName" select="$GName"/>
 						<xsl:with-param name="MachineBaseVa" select="$machineBaseVa"/>
 					</xsl:apply-templates>
 				</xsl:when>
 				<xsl:when test="exists($dynUd)">
 					<xsl:apply-templates select="$dynUd">
-						<xsl:with-param name="MainName" select="$GName"/>
 						<xsl:with-param name="MachineBaseVa" select="$machineBaseVa"/>
 					</xsl:apply-templates>
 				</xsl:when>

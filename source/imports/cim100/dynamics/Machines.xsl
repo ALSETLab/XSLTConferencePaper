@@ -7,11 +7,8 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<!-- GENCLS (SynchronousMachineSimplified) -->
 	<xsl:template match="cim:SynchronousMachineSimplified">
-		<xsl:param name="MainName"/>
 		<xsl:param name="MachineBaseVa" as="xs:double"/>
 		<xsl:text>  OpenIPSL.Electrical.Machines.PSSE.GENCLS machine(H = </xsl:text>
 		<xsl:value-of select="gkh:fmt(cim:RotatingMachineDynamics.inertia, 0.0)"/>
@@ -28,7 +25,6 @@
 
 	<!-- User-defined machine fallback -->
 	<xsl:template match="cim:SynchronousMachineUserDefined">
-		<xsl:param name="MainName"/>
 		<xsl:param name="MachineBaseVa" as="xs:double"/>
 		<xsl:text>  // User-defined machine model: </xsl:text>
 		<xsl:value-of select="cim:IdentifiedObject.name"/>
@@ -39,7 +35,6 @@
 
 	<!-- Detailed synchronous machines: GENROU, GENROE, GENSAL, GENSAE, GENTPJ -->
 	<xsl:template match="cim:SynchronousMachineTimeConstantReactance">
-		<xsl:param name="MainName"/>
 		<xsl:param name="MachineBaseVa" as="xs:double"/>
 		<xsl:variable name="dynId" select="@rdf:ID"/>
 		<xsl:variable name="dynRes" select="concat('#', $dynId)"/>
@@ -47,16 +42,16 @@
 		<xsl:variable name="GenType" as="xs:string">
 			<xsl:choose>
 				<xsl:when test="$namePrefix = ('GENROU', 'GENROE', 'GENSAL', 'GENSAE', 'GENTPJ')">
-					<xsl:value-of select="$namePrefix"/>
+					<xsl:sequence select="$namePrefix"/>
 				</xsl:when>
 				<xsl:when test="ends-with(cim:SynchronousMachineTimeConstantReactance.modelType/@rdf:resource, 'subtransientTypeJ')">
-					<xsl:value-of select="'GENTPJ'"/>
+					<xsl:sequence select="'GENTPJ'"/>
 				</xsl:when>
 				<xsl:when test="ends-with(cim:SynchronousMachineTimeConstantReactance.rotorType/@rdf:resource, 'salientPole')">
-					<xsl:value-of select="'GENSAL'"/>
+					<xsl:sequence select="'GENSAL'"/>
 				</xsl:when>
 				<xsl:otherwise>
-					<xsl:value-of select="'GENROU'"/>
+					<xsl:sequence select="'GENROU'"/>
 				</xsl:otherwise>
 			</xsl:choose>
 		</xsl:variable>
@@ -110,19 +105,19 @@
 		<xsl:value-of select="gkh:fmt($MachineBaseVa, 100000000.0)"/>
 		<xsl:text>, V_b = V_b, P_0 = P_0, Q_0 = Q_0, v_0 = v_0, angle_0 = angle_0) annotation(Placement(transformation(extent = {{20, -10}, {40, 10}})));&#10;</xsl:text>
 
-		<!-- Locate attached Governor, Exciter, and Stabilizer -->
-		<xsl:variable name="gov" select="($DY/rdf:RDF/*[cim:TurbineGovernorDynamics.SynchronousMachineDynamics/@rdf:resource = $dynRes])[1]"/>
-		<xsl:variable name="exc" select="($DY/rdf:RDF/*[cim:ExcitationSystemDynamics.SynchronousMachineDynamics/@rdf:resource = $dynRes])[1]"/>
-		<xsl:variable name="pss" select="if (exists($exc)) then ($DY/rdf:RDF/*[cim:PowerSystemStabilizerDynamics.ExcitationSystemDynamics/@rdf:resource = concat('#', $exc/@rdf:ID)])[1] else ()"/>
+		<!-- Locate attached Governor, Exciter, and Stabilizer (context node is already in the DY document) -->
+		<xsl:variable name="gov" select="(key('DY-GovByMach-Index', $dynRes))[1]"/>
+		<xsl:variable name="exc" select="(key('DY-ExcByMach-Index', $dynRes))[1]"/>
+		<xsl:variable name="pss" select="if (exists($exc)) then (key('DY-PssByExc-Index', concat('#', $exc/@rdf:ID)))[1] else ()"/>
 
 		<!-- Emit Governor -->
 		<xsl:variable name="govModelName" as="xs:string">
 			<xsl:choose>
 				<xsl:when test="exists($gov)">
-					<xsl:value-of select="upper-case(gkh:modelName($gov/cim:IdentifiedObject.name))"/>
+					<xsl:sequence select="upper-case(gkh:modelName($gov/cim:IdentifiedObject.name))"/>
 				</xsl:when>
 				<xsl:otherwise>
-					<xsl:value-of select="'CONSTANTPOWER'"/>
+					<xsl:sequence select="'CONSTANTPOWER'"/>
 				</xsl:otherwise>
 			</xsl:choose>
 		</xsl:variable>
@@ -149,10 +144,10 @@
 		<xsl:variable name="pssModelName" as="xs:string">
 			<xsl:choose>
 				<xsl:when test="exists($pss)">
-					<xsl:value-of select="upper-case(gkh:modelName($pss/cim:IdentifiedObject.name))"/>
+					<xsl:sequence select="upper-case(gkh:modelName($pss/cim:IdentifiedObject.name))"/>
 				</xsl:when>
 				<xsl:otherwise>
-					<xsl:value-of select="'DISABLEDPSS'"/>
+					<xsl:sequence select="'DISABLEDPSS'"/>
 				</xsl:otherwise>
 			</xsl:choose>
 		</xsl:variable>
@@ -176,6 +171,17 @@
 		<xsl:text>  connect(machine.EFD, exciter.EFD);&#10;</xsl:text>
 		<xsl:text>  connect(zero.y, exciter.VUEL);&#10;</xsl:text>
 		<xsl:text>  connect(zero.y, exciter.VOEL);&#10;</xsl:text>
+		<xsl:choose>
+			<xsl:when test="exists($exc) and local-name($exc) = 'ExcIEEEST1A'">
+				<xsl:text>  connect(machine.ETERM, exciter.VT);&#10;</xsl:text>
+				<xsl:text>  connect(zero.y, exciter.VOTHSG2);&#10;</xsl:text>
+				<xsl:text>  connect(zero.y, exciter.VUEL2);&#10;</xsl:text>
+				<xsl:text>  connect(zero.y, exciter.VUEL3);&#10;</xsl:text>
+			</xsl:when>
+			<xsl:when test="exists($exc) and local-name($exc) = ('ExcIEEEAC7B', 'ExcIEEEDC2A', 'ExcIEEEDC4B')">
+				<xsl:text>  connect(machine.ETERM, exciter.VT);&#10;</xsl:text>
+			</xsl:when>
+		</xsl:choose>
 
 		<!-- Stabilizer input connections tailored to OpenIPSL v3.1.0 connectors -->
 		<xsl:choose>

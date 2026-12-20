@@ -7,8 +7,6 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<!-- Computes off-nominal tap ratio in pu on bus base voltage -->
 	<xsl:function name="gkh:endTapRatio" as="xs:double">
 		<xsl:param name="end" as="element()"/>
@@ -30,9 +28,10 @@
 	</xsl:function>
 
 	<xsl:template match="cim:PowerTransformer">
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="ends" select="key('EndByTx-Index', @rdf:ID)"/>
 			<xsl:variable name="txBaseName" select="if (string-length(normalize-space(cim:IdentifiedObject.name)) > 0) then cim:IdentifiedObject.name else cim:IdentifiedObject.description"/>
+			<xsl:variable name="txUniqueName" select="gkh:uniqueName(., gkh:compliantName(concat('T_', $txBaseName)))"/>
 			<xsl:choose>
 				<!-- 2-Winding Transformer -->
 				<xsl:when test="count($ends) = 2">
@@ -51,7 +50,7 @@
 					<xsl:variable name="t2" select="gkh:endTapRatio($end2)"/>
 					<xsl:variable name="ang1Rad" select="if (exists($end1/cim:PowerTransformerEnd.phaseAngleClock)) then (xs:double($end1/cim:PowerTransformerEnd.phaseAngleClock) * 30.0 * 3.141592653589793 div 180.0) else 0.0"/>
 					<xsl:text>  OpenIPSL.Electrical.Branches.PSSE.TwoWindingTransformer </xsl:text>
-					<xsl:value-of select="gkh:compliantName(concat('T_', $txBaseName))"/>
+					<xsl:value-of select="$txUniqueName"/>
 					<xsl:text>(CZ = 1, CW = 1, R = </xsl:text>
 					<xsl:value-of select="gkh:fmt($rPu, 0.0)"/>
 					<xsl:text>, X = </xsl:text>
@@ -94,7 +93,7 @@
 						<xsl:variable name="tW" select="gkh:endTapRatio(.)"/>
 						<xsl:variable name="angRad" select="if (exists(cim:PowerTransformerEnd.phaseAngleClock)) then (xs:double(cim:PowerTransformerEnd.phaseAngleClock) * 30.0 * 3.141592653589793 div 180.0) else 0.0"/>
 						<xsl:text>  OpenIPSL.Electrical.Branches.PSSE.TwoWindingTransformer </xsl:text>
-						<xsl:value-of select="gkh:compliantName(concat('T_', $txBaseName, '_W', $endNum))"/>
+						<xsl:value-of select="concat($txUniqueName, '_W', $endNum)"/>
 						<xsl:text>(CZ = 1, CW = 1, R = </xsl:text>
 						<xsl:value-of select="gkh:fmt($rPu, 0.0)"/>
 						<xsl:text>, X = </xsl:text>

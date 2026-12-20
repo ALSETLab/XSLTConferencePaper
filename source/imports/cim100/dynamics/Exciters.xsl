@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xsl:stylesheet version="2.0"
 	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-	xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	xmlns:cim="http://iec.ch/TC57/CIM100#"
 	xmlns:gkh="https://gkhsoftware.github.io/g#"
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-	exclude-result-prefixes="xs cim gkh rdf">
-
-	<xsl:output method="text" indent="no"/>
+	exclude-result-prefixes="cim gkh rdf">
 
 	<!-- SEXS (ExcSEXS) -->
 	<xsl:template match="cim:ExcSEXS">
@@ -594,8 +591,8 @@
 
 	<!-- DC4B (ExcIEEEDC4B) -->
 	<xsl:template match="cim:ExcIEEEDC4B">
-		<xsl:variable name="uelVal" select="if (lower-case(normalize-space(cim:ExcIEEEDC4B.uelin)) = 'false') then 'false' else 'true'"/>
-		<xsl:variable name="oelVal" select="if (lower-case(normalize-space(cim:ExcIEEEDC4B.oelin)) = 'false') then 'false' else 'true'"/>
+		<xsl:variable name="uelVal" select="if (lower-case(normalize-space(cim:ExcIEEEDC4B.uelin)) = ('false', '0')) then '0' else '1'"/>
+		<xsl:variable name="oelVal" select="if (lower-case(normalize-space(cim:ExcIEEEDC4B.oelin)) = ('false', '0')) then '0' else '1'"/>
 		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.ES.DC4B exciter(UEL = </xsl:text>
 		<xsl:value-of select="$uelVal"/>
 		<xsl:text>, OEL = </xsl:text>

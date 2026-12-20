@@ -7,19 +7,17 @@
 	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 	exclude-result-prefixes="xs cim gkh rdf">
 
-	<xsl:output method="text" indent="no"/>
-
 	<xsl:template match="cim:SynchronousMachine" mode="overall">
-		<xsl:if test="gkh:equipInService(@rdf:ID)">
+		<xsl:if test="gkh:isFirstWithId(.) and gkh:equipInService(@rdf:ID)">
 			<xsl:variable name="smId" select="@rdf:ID"/>
 			<xsl:variable name="gName" select="cim:IdentifiedObject.name"/>
-			<xsl:variable name="fName" select="gkh:compliantName(concat('GEN_', $gName))"/>
-			<xsl:variable name="sName" select="gkh:compliantName(concat('gen_', $gName))"/>
+			<xsl:variable name="sName" select="gkh:uniqueName(., gkh:compliantName(concat('gen_', $gName)))"/>
+			<xsl:variable name="fName" select="concat('GEN_', substring-after($sName, 'gen_'))"/>
 			<xsl:variable name="cnId" select="gkh:CNfromCE($smId)"/>
 			<xsl:variable name="tmId" select="gkh:TMfromCE($smId)"/>
 			<xsl:variable name="svVolt" select="gkh:CNVoltTree($cnId)"/>
 			<xsl:variable name="svLoad" select="gkh:TMLoadTree($tmId)"/>
-			<xsl:variable name="sshGen" select="($SSH/rdf:RDF/cim:SynchronousMachine[substring(@rdf:about, 2) = $smId])[1]"/>
+			<xsl:variable name="sshGen" select="if (exists($SSH)) then (key('SSH-SyncMachine-Index', $smId, $SSH))[1] else ()"/>
 			<xsl:variable name="vlId" select="substring(cim:Equipment.EquipmentContainer/@rdf:resource, 2)"/>
 			<xsl:variable name="baseKv" select="gkh:vlBaseVoltage($vlId)"/>
 			<!-- CGMES uses load sign convention (negative p/q = generation); OpenIPSL uses generator sign convention -->
