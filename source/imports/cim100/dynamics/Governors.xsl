@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xsl:stylesheet version="2.0"
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:cim="http://iec.ch/TC57/CIM100#"
+	xmlns:gkh="https://gkhsoftware.github.io/g#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	exclude-result-prefixes="xs cim gkh rdf">
+
+	<xsl:output method="text" indent="no"/>
+
+	<!-- TGOV1 (GovSteam0) -->
+	<xsl:template match="cim:GovSteam0">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.TGOV1 governor(R = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.r, 0.04)"/>
+		<xsl:text>, T_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.t1, 0.4)"/>
+		<xsl:text>, V_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.vmax, 0.86)"/>
+		<xsl:text>, V_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.vmin, 0.3)"/>
+		<xsl:text>, T_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.t2, 2.0)"/>
+		<xsl:text>, T_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.t3, 6.0)"/>
+		<xsl:text>, D_t = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteam0.dt, 0.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- GAST (GovGAST) -->
+	<xsl:template match="cim:GovGAST">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.GAST governor(R = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.r, 0.05)"/>
+		<xsl:text>, T_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.t1, 0.4)"/>
+		<xsl:text>, T_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.t2, 0.1)"/>
+		<xsl:text>, T_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.t3, 3.0)"/>
+		<xsl:text>, AT = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.at, 0.9)"/>
+		<xsl:text>, K_T = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.kt, 2.0)"/>
+		<xsl:text>, V_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.vmax, 1.0)"/>
+		<xsl:text>, V_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.vmin, -0.05)"/>
+		<xsl:text>, D_turb = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovGAST.dturb, 0.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- HYGOV (GovHydro1) -->
+	<xsl:template match="cim:GovHydro1">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.HYGOV governor(R = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.rperm, 0.05)"/>
+		<xsl:text>, r = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.rtemp, 0.3)"/>
+		<xsl:text>, T_r = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.tr, 5.0)"/>
+		<xsl:text>, T_f = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.tf, 0.05)"/>
+		<xsl:text>, T_g = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.tg, 0.5)"/>
+		<xsl:text>, VELM = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.velm, 0.2)"/>
+		<xsl:text>, G_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.gmax, 0.9)"/>
+		<xsl:text>, G_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.gmin, 0.0)"/>
+		<xsl:text>, T_w = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.tw, 1.25)"/>
+		<xsl:text>, A_t = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.at, 1.2)"/>
+		<xsl:text>, D_turb = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.dturb, 0.2)"/>
+		<xsl:text>, q_NL = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydro1.qnl, 0.08)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- IEESGO (GovSteamSGO) -->
+	<xsl:template match="cim:GovSteamSGO">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.IEESGO governor(T_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t1, 0.2)"/>
+		<xsl:text>, T_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t2, 0.0)"/>
+		<xsl:text>, T_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t3, 0.5)"/>
+		<xsl:text>, T_4 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t4, 0.12)"/>
+		<xsl:text>, T_5 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t5, 5.0)"/>
+		<xsl:text>, T_6 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.t6, 0.5)"/>
+		<xsl:text>, K_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.k1, 20.0)"/>
+		<xsl:text>, K_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.k2, 0.59)"/>
+		<xsl:text>, K_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.k3, 0.43)"/>
+		<xsl:text>, P_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.pmax, 0.98)"/>
+		<xsl:text>, P_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamSGO.pmin, 0.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- IEEEG1 (GovSteamIEEE1) -->
+	<xsl:template match="cim:GovSteamIEEE1">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.IEEEG1 governor(K = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k, 20.0)"/>
+		<xsl:text>, T_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t1, 0.0)"/>
+		<xsl:text>, T_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t2, 0.0)"/>
+		<xsl:text>, T_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t3, 0.1)"/>
+		<xsl:text>, U_o = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.uo, 0.1)"/>
+		<xsl:text>, U_c = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.uc, -0.1)"/>
+		<xsl:text>, P_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.pmax, 0.903)"/>
+		<xsl:text>, P_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.pmin, 0.0)"/>
+		<xsl:text>, T_4 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t4, 0.4)"/>
+		<xsl:text>, K_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k1, 0.3)"/>
+		<xsl:text>, K_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k2, 0.0)"/>
+		<xsl:text>, T_5 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t5, 9.0)"/>
+		<xsl:text>, K_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k3, 0.4)"/>
+		<xsl:text>, K_4 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k4, 0.0)"/>
+		<xsl:text>, T_6 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t6, 0.5)"/>
+		<xsl:text>, K_5 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k5, 0.3)"/>
+		<xsl:text>, K_6 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k6, 0.0)"/>
+		<xsl:text>, T_7 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.t7, 0.0)"/>
+		<xsl:text>, K_7 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k7, 0.0)"/>
+		<xsl:text>, K_8 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovSteamIEEE1.k8, 0.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- IEEEG2 (GovHydroIEEE0) -->
+	<xsl:template match="cim:GovHydroIEEE0">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.IEEEG2 governor(K = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.k, 20.0)"/>
+		<xsl:text>, T_1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.t1, 50.0)"/>
+		<xsl:text>, T_2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.t2, 5.0)"/>
+		<xsl:text>, T_3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.t3, 1.0)"/>
+		<xsl:text>, P_MAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.pmax, 1.043)"/>
+		<xsl:text>, P_MIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.pmin, 0.09)"/>
+		<xsl:text>, T_4 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroIEEE0.t4, 1.5)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- GGOV1 (GovCT1) -->
+	<xsl:template match="cim:GovCT1">
+		<xsl:variable name="rselRes" select="cim:GovCT1.rselect/@rdf:resource"/>
+		<xsl:variable name="rselectVal" select="if (ends-with($rselRes, '.none')) then '0' else if (ends-with($rselRes, '.fuelValveStroke')) then '-1' else if (ends-with($rselRes, '.governorOutput')) then '-2' else '1'"/>
+		<xsl:variable name="flagVal" select="if (lower-case(normalize-space(cim:GovCT1.wfspd)) = 'false') then 'false' else 'true'"/>
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.GGOV1 governor(Rselect = </xsl:text>
+		<xsl:value-of select="$rselectVal"/>
+		<xsl:text>, Flag = </xsl:text>
+		<xsl:value-of select="$flagVal"/>
+		<xsl:text>, R = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.r, 0.04)"/>
+		<xsl:text>, T_pelec = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tpelec, 1.0)"/>
+		<xsl:text>, maxerr = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.maxerr, 0.05)"/>
+		<xsl:text>, minerr = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.minerr, -0.05)"/>
+		<xsl:text>, Kpgov = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kpgov, 10.0)"/>
+		<xsl:text>, Kigov = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kigov, 2.0)"/>
+		<xsl:text>, Kdgov = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kdgov, 0.0)"/>
+		<xsl:text>, Tdgov = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tdgov, 1.0)"/>
+		<xsl:text>, Vmax = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.vmax, 1.0)"/>
+		<xsl:text>, Vmin = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.vmin, 0.15)"/>
+		<xsl:text>, Tact = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tact, 0.5)"/>
+		<xsl:text>, Kturb = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kturb, 1.5)"/>
+		<xsl:text>, Wfnl = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.wfnl, 0.2)"/>
+		<xsl:text>, Tb = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tb, 0.1)"/>
+		<xsl:text>, Tc = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tc, 0.0)"/>
+		<xsl:text>, Teng = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.teng, 0.0)"/>
+		<xsl:text>, Tfload = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tfload, 3.0)"/>
+		<xsl:text>, Kpload = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kpload, 2.0)"/>
+		<xsl:text>, Kiload = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kiload, 0.67)"/>
+		<xsl:text>, Ldref = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.ldref, 1.0)"/>
+		<xsl:text>, Dm = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.dm, 0.0)"/>
+		<xsl:text>, Ropen = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.ropen, 0.1)"/>
+		<xsl:text>, Rclose = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.rclose, -0.1)"/>
+		<xsl:text>, Kimw = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.kimw, 0.0)"/>
+		<xsl:text>, Aset = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.aset, 0.1)"/>
+		<xsl:text>, Ka = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.ka, 10.0)"/>
+		<xsl:text>, Ta = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.ta, 0.1)"/>
+		<xsl:text>, Trate = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.mwbase, 0.0)"/>
+		<xsl:text>, db = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.db, 0.0)"/>
+		<xsl:text>, Tsa = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tsa, 4.0)"/>
+		<xsl:text>, Tsb = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.tsb, 5.0)"/>
+		<xsl:text>, Rup = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.rup, 99.0)"/>
+		<xsl:text>, Rdown = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovCT1.rdown, -99.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- WPIDHY (GovHydroWPID) -->
+	<xsl:template match="cim:GovHydroWPID">
+		<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.WPIDHY governor(T_REG = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.treg, 1.0)"/>
+		<xsl:text>, REG = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.reg, -0.05)"/>
+		<xsl:text>, K_P = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.kp, 2.0)"/>
+		<xsl:text>, K_I = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.ki, 0.5)"/>
+		<xsl:text>, K_D = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.kd, 0.0)"/>
+		<xsl:text>, T_A = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.ta, 0.025)"/>
+		<xsl:text>, T_B = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.tb, 0.1)"/>
+		<xsl:text>, VELMX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.velmax, 0.1)"/>
+		<xsl:text>, VELMN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.velmin, -0.132)"/>
+		<xsl:text>, GATMX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.gatmax, 1.0)"/>
+		<xsl:text>, GATMN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.gatmin, 0.0)"/>
+		<xsl:text>, T_W = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.tw, 2.3)"/>
+		<xsl:text>, PMAX = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.pmax, 1.0)"/>
+		<xsl:text>, PMIN = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.pmin, 0.0)"/>
+		<xsl:text>, D = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.d, 2.0)"/>
+		<xsl:text>, G0 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.gv1, 0.08)"/>
+		<xsl:text>, G1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.gv2, 0.3)"/>
+		<xsl:text>, P1 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.pgv1, 0.25)"/>
+		<xsl:text>, G2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.gv3, 0.75)"/>
+		<xsl:text>, P2 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.pgv2, 0.75)"/>
+		<xsl:text>, P3 = </xsl:text>
+		<xsl:value-of select="gkh:fmt(cim:GovHydroWPID.pgv3, 1.0)"/>
+		<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+	</xsl:template>
+
+	<!-- TurbineGovernorUserDefined: DEGOV, GGOV1DU, WEHGOV, or ConstantPower fallback -->
+	<xsl:template match="cim:TurbineGovernorUserDefined">
+		<xsl:variable name="id" select="@rdf:ID"/>
+		<xsl:variable name="model" select="upper-case(gkh:modelName(cim:IdentifiedObject.name))"/>
+		<xsl:choose>
+			<xsl:when test="$model = 'DEGOV'">
+				<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.DEGOV governor(T1 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 1, '0.0')"/>
+				<xsl:text>, T2 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 2, '0.0')"/>
+				<xsl:text>, T3 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 3, '0.0')"/>
+				<xsl:text>, K = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 4, '0.0')"/>
+				<xsl:text>, T4 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 5, '0.0')"/>
+				<xsl:text>, T5 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 6, '0.0')"/>
+				<xsl:text>, T6 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 7, '0.0')"/>
+				<xsl:text>, TD = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 8, '0.0')"/>
+				<xsl:text>, TMAX = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 9, '1.0')"/>
+				<xsl:text>, TMIN = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 10, '0.0')"/>
+				<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+			</xsl:when>
+			<xsl:when test="$model = 'GGOV1DU'">
+				<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.GGOV1DU governor(Rselect = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 1, '1')"/>
+				<xsl:text>, Flag = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 2, 'true')"/>
+				<xsl:text>, R = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 3, '0.04')"/>
+				<xsl:text>, T_pelec = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 4, '1.0')"/>
+				<xsl:text>, maxerr = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 5, '0.05')"/>
+				<xsl:text>, minerr = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 6, '-0.05')"/>
+				<xsl:text>, Kpgov = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 7, '10.0')"/>
+				<xsl:text>, Kigov = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 8, '2.0')"/>
+				<xsl:text>, Kdgov = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 9, '0.0')"/>
+				<xsl:text>, Tdgov = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 10, '1.0')"/>
+				<xsl:text>, Vmax = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 11, '1.0')"/>
+				<xsl:text>, Vmin = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 12, '0.15')"/>
+				<xsl:text>, Tact = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 13, '0.5')"/>
+				<xsl:text>, Kturb = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 14, '1.5')"/>
+				<xsl:text>, Wfnl = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 15, '0.2')"/>
+				<xsl:text>, Tb = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 16, '0.1')"/>
+				<xsl:text>, Tc = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 17, '0.0')"/>
+				<xsl:text>, Teng = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 18, '0.0')"/>
+				<xsl:text>, Tfload = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 19, '3.0')"/>
+				<xsl:text>, Kpload = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 20, '2.0')"/>
+				<xsl:text>, Kiload = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 21, '0.67')"/>
+				<xsl:text>, Ldref = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 22, '1.0')"/>
+				<xsl:text>, Dm = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 23, '0.0')"/>
+				<xsl:text>, Ropen = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 24, '0.1')"/>
+				<xsl:text>, Rclose = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 25, '-0.1')"/>
+				<xsl:text>, Kimw = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 26, '0.0')"/>
+				<xsl:text>, Aset = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 27, '0.1')"/>
+				<xsl:text>, Ka = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 28, '10.0')"/>
+				<xsl:text>, Ta = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 29, '0.1')"/>
+				<xsl:text>, Trate = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 30, '0.0')"/>
+				<xsl:text>, db = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 31, '0.0')"/>
+				<xsl:text>, Tsa = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 32, '4.0')"/>
+				<xsl:text>, Tsb = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 33, '5.0')"/>
+				<xsl:text>, Rup = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 34, '99.0')"/>
+				<xsl:text>, Rdown = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 35, '-99.0')"/>
+				<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+			</xsl:when>
+			<xsl:when test="$model = 'WEHGOV'">
+				<xsl:text>  OpenIPSL.Electrical.Controls.PSSE.TG.WEHGOV governor(M = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 1, '1')"/>
+				<xsl:text>, R_PERM_GATE = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 2, '1.0')"/>
+				<xsl:text>, R_PERM_PE = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 3, '1.0')"/>
+				<xsl:text>, T_PE = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 4, '0.5')"/>
+				<xsl:text>, KP = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 5, '3.0')"/>
+				<xsl:text>, KI = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 6, '0.36')"/>
+				<xsl:text>, KD = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 7, '1.5')"/>
+				<xsl:text>, TD = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 8, '0.1')"/>
+				<xsl:text>, TP = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 9, '0.2')"/>
+				<xsl:text>, TDV = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 10, '0.2')"/>
+				<xsl:text>, Tg = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 11, '0.2')"/>
+				<xsl:text>, GTMXOP = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 12, '0.1')"/>
+				<xsl:text>, GTMXCL = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 13, '-0.2')"/>
+				<xsl:text>, GMAX = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 14, '1.0')"/>
+				<xsl:text>, GMIN = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 15, '0.0')"/>
+				<xsl:text>, D_TURB = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 16, '0.0')"/>
+				<xsl:text>, TW = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 17, '0.2')"/>
+				<xsl:text>, SP_Band = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 18, '0.0')"/>
+				<xsl:text>, DPV = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 19, '0.0')"/>
+				<xsl:text>, DICN = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 20, '0.05')"/>
+				<xsl:text>, G1 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 21, '0.0')"/>
+				<xsl:text>, G2 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 22, '0.25')"/>
+				<xsl:text>, FLWG1 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 23, '0.0')"/>
+				<xsl:text>, FLWG2 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 24, '0.25')"/>
+				<xsl:text>, FLWP1 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 25, '0.0')"/>
+				<xsl:text>, FLWP2 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 26, '0.2')"/>
+				<xsl:text>, FLWP3 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 27, '0.23')"/>
+				<xsl:text>, FLWP4 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 28, '0.4')"/>
+				<xsl:text>, FLWP5 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 29, '0.6')"/>
+				<xsl:text>, FLWP6 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 30, '0.8')"/>
+				<xsl:text>, Pmech1 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 31, '0.0')"/>
+				<xsl:text>, Pmech2 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 32, '0.0')"/>
+				<xsl:text>, Pmech3 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 33, '0.05')"/>
+				<xsl:text>, Pmech4 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 34, '0.35')"/>
+				<xsl:text>, Pmech5 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 35, '0.66')"/>
+				<xsl:text>, Pmech6 = </xsl:text>
+				<xsl:value-of select="gkh:ppdValue($id, 36, '0.82')"/>
+				<xsl:text>) annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>  // Unmapped user-defined governor: </xsl:text>
+				<xsl:value-of select="cim:IdentifiedObject.name"/>
+				<xsl:text>&#10;  OpenIPSL.Electrical.Controls.PSSE.TG.ConstantPower governor annotation(Placement(transformation(extent = {{-30, 20}, {-10, 40}})));&#10;</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>
